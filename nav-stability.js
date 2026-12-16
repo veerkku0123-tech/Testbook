@@ -1,4 +1,51 @@
 (() => {
+  // --- VEER_ZOOM_SCROLL_FIX_START ---
+  (() => {
+    const injectZoomScrollFix = () => {
+      if (document.getElementById('veer-zoom-scroll-fix')) return;
+      const st = document.createElement('style');
+      st.id = 'veer-zoom-scroll-fix';
+      st.textContent = `
+        html, body {
+          height: auto !important;
+          min-height: 100% !important;
+          overflow-y: auto !important;
+          overscroll-behavior: auto !important;
+          -webkit-overflow-scrolling: touch;
+        }
+        .overscroll-contain {
+          overscroll-behavior: auto !important;
+        }
+        #root .h-dvh:not(.z-50) {
+          position: relative !important;
+          height: auto !important;
+          min-height: 100dvh !important;
+          overflow: visible !important;
+        }
+        #root .h-dvh:not(.z-50) > .overflow-y-auto,
+        #root .h-dvh:not(.z-50) > div > .overflow-y-auto,
+        #root .h-dvh:not(.z-50) .min-h-0.overflow-y-auto,
+        #root .h-dvh:not(.z-50) .flex-1.overflow-y-auto {
+          overflow-y: visible !important;
+          max-height: none !important;
+          overscroll-behavior: auto !important;
+        }
+        #root .z-50 .overflow-y-auto {
+          overflow-y: auto !important;
+          overscroll-behavior: auto !important;
+          -webkit-overflow-scrolling: touch;
+        }
+        button, a, select, input {
+          touch-action: pan-x pan-y pinch-zoom !important;
+        }
+      `;
+      (document.head || document.documentElement).appendChild(st);
+    };
+    if (document.head) injectZoomScrollFix();
+    else document.addEventListener('DOMContentLoaded', injectZoomScrollFix);
+  })();
+  // --- VEER_ZOOM_SCROLL_FIX_END ---
+
   window.addEventListener('unhandledrejection', (e) => {
     if (e && e.reason && String(e.reason).includes('AbortError')) e.preventDefault();
   });

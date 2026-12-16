@@ -1,10 +1,10 @@
-const CACHE_NAME = 'veer-testbook-v1';
+const CACHE_NAME = 'veer-testbook-v2';
 const CORE_SHELL = [
   './',
   './index.html',
   './offline-api.js',
   './nav-stability.js',
-  './veer-testbook-v1.js',
+  './veer-testbook-v2.js',
   './index-CMrtWGZE.css',
   './packages.json',
   './schema.json',
@@ -37,7 +37,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/proxy/')) return;
 
-  if (/\/([ptq]chunk_\d+\.json|veer-testbook-v1\.js|index-[^/]+\.css)$/i.test(url.pathname)) {
+  if (/\/([ptq]chunk_\d+\.json|veer-testbook-v2\.js|index-[^/]+\.css)$/i.test(url.pathname)) {
     event.respondWith(
       caches.open(CACHE_NAME).then(async (cache) => {
         const cached = await cache.match(req);
